@@ -1,0 +1,18 @@
+
+> bugfix-express-demo@1.0.0 smoke
+> node scripts/smoke.mjs
+
+NO_COUPON: HTTP 500
+{
+  "error": "Cannot read properties of undefined (reading 'trim')"
+}
+SAVE10: HTTP 201
+{
+  "id": "ord_1792429460934",
+  "customerId": "cus_123",
+  "subtotal": 100,
+  "discount": 10,
+  "total": 90,
+  "couponCode": "SAVE10",
+  "status": "created"
+}

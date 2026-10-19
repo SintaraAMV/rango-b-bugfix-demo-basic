@@ -8,6 +8,10 @@ Repo pequeño creado para validar el flujo técnico de **Bugfix Express** de Ran
 
 Una API de órdenes acepta un cupón opcional. En el estado inicial, omitir `couponCode` provoca HTTP 500 aunque el flujo debería crear la orden normalmente.
 
+## Propósito funcional
+
+Una orden debe poder crearse con o sin cupón. Si no hay cupón, el total debe ser igual al subtotal y `couponCode` debe quedar en `null`.
+
 ## Ejecutar
 
 Requiere Node.js 18+.
@@ -17,17 +21,31 @@ npm test
 npm run smoke
 ```
 
+## Resultado actual
+
+- Suite automatizada: **2/2 tests pasan**.
+- Orden sin cupón: **HTTP 201**.
+- Orden con `SAVE10`: **HTTP 201**, descuento aplicado correctamente.
+
 ## Evidencia
 
+### Antes
+
+- `docs/evidence/BEFORE.md`
 - `docs/evidence/BEFORE_TEST.txt`
 - `docs/evidence/BEFORE_SMOKE.txt`
+
+### Después
+
+- `docs/evidence/AFTER.md`
 - `docs/evidence/AFTER_TEST.txt`
 - `docs/evidence/AFTER_SMOKE.txt`
 
-## Caso y análisis
+## Documentación
 
-- `docs/DEMO_CASE.md`
-- `docs/TECHNICAL_REPORT.md`
+- `docs/DEMO_CASE.md` — definición del caso y criterio de aceptación.
+- `docs/TECHNICAL_REPORT.md` — causa, cambio, pruebas y limitaciones.
+- `docs/DEMO_REVIEW.md` — revisión del SOP y huecos detectados.
 
 ## Historial reproducible
 
@@ -36,16 +54,18 @@ El repositorio conserva dos tags:
 - `demo-before`: estado con el defecto reproducible.
 - `demo-after`: corrección validada.
 
-Para inspeccionar el estado anterior:
+### Reproducir BEFORE
 
 ```bash
 git switch --detach demo-before
 npm test
+npm run smoke
 ```
 
-Para volver al resultado corregido:
+### Volver a AFTER
 
 ```bash
 git switch main
 npm test
+npm run smoke
 ```

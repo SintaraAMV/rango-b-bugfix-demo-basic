@@ -3,7 +3,9 @@ const COUPONS = {
 };
 
 function normalizeCoupon(code) {
-  return code.trim().toUpperCase();
+  if (code == null) return null;
+  const normalized = String(code).trim().toUpperCase();
+  return normalized || null;
 }
 
 export function createOrder({ customerId, items, couponCode }) {

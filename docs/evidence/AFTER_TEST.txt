@@ -1,0 +1,26 @@
+
+> bugfix-express-demo@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: POST /orders creates an order when couponCode is omitted
+ok 1 - POST /orders creates an order when couponCode is omitted
+  ---
+  duration_ms: 42.446963
+  type: 'test'
+  ...
+# Subtest: POST /orders applies SAVE10 when a valid coupon is supplied
+ok 2 - POST /orders applies SAVE10 when a valid coupon is supplied
+  ---
+  duration_ms: 11.694801
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 171.030875

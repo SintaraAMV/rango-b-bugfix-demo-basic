@@ -1,0 +1,2 @@
+before_test_exit=1
+before_smoke_exit=0

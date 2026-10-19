@@ -1,0 +1,24 @@
+
+> bugfix-express-demo@1.0.0 smoke
+> node scripts/smoke.mjs
+
+NO_COUPON: HTTP 201
+{
+  "id": "ord_1792429499623",
+  "customerId": "cus_123",
+  "subtotal": 100,
+  "discount": 0,
+  "total": 100,
+  "couponCode": null,
+  "status": "created"
+}
+SAVE10: HTTP 201
+{
+  "id": "ord_1792429499634",
+  "customerId": "cus_123",
+  "subtotal": 100,
+  "discount": 10,
+  "total": 90,
+  "couponCode": "SAVE10",
+  "status": "created"
+}

@@ -1,0 +1,45 @@
+
+> bugfix-express-demo@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: POST /orders creates an order when couponCode is omitted
+not ok 1 - POST /orders creates an order when couponCode is omitted
+  ---
+  duration_ms: 47.378832
+  type: 'test'
+  location: '/mnt/data/bugfix-express-demo/test/order-api.test.js:16:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    500 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    file:///mnt/data/bugfix-express-demo/test/order-api.test.js:27:12
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async withServer (file:///mnt/data/bugfix-express-demo/test/order-api.test.js:10:5)
+    async TestContext.<anonymous> (file:///mnt/data/bugfix-express-demo/test/order-api.test.js:17:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: POST /orders applies SAVE10 when a valid coupon is supplied
+ok 2 - POST /orders applies SAVE10 when a valid coupon is supplied
+  ---
+  duration_ms: 14.48197
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 246.247104
