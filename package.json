@@ -1,0 +1,15 @@
+{
+  "name": "bugfix-express-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demostración técnica de Bugfix Express para Rango B",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
