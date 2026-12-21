@@ -11,10 +11,12 @@ done
 test "$ready" = 1
 wp() { docker compose run --rm -T cli wp --allow-root "$@"; }
 wp core install --url=http://127.0.0.1:8080 --title="Northline Studio Demo" --admin_user=demo_admin --admin_password=ci-admin-only-2026 --admin_email=demo@example.invalid --skip-email
-wp plugin install elementor --activate
+wp plugin install elementor --version=4.4.3 --activate
 wp plugin is-active elementor
 docker compose exec -T wordpress mkdir -p /var/www/html/wp-content/mu-plugins
 docker compose cp lab/sintara-layout.php wordpress:/var/www/html/wp-content/mu-plugins/sintara-layout.php
 wp eval-file /lab/seed.php
+wp option get page_on_front
+wp post meta get "$(wp option get page_on_front)" _elementor_data
 wp core version
 wp plugin get elementor --field=version

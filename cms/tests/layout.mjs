@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 const mode = process.argv[2];
 assert.ok(['before','after'].includes(mode));
 await mkdir('evidence',{recursive:true});
@@ -8,10 +8,18 @@ const browser = await chromium.launch({headless:true});
 try {
   for (const viewport of [{width:390,height:844},{width:1280,height:800}]) {
     const page = await browser.newPage({viewport});
+    page.on('pageerror', error => console.error('Browser error:', error.message));
     const response = await page.goto('http://127.0.0.1:8080/', {waitUntil:'networkidle'});
     assert.equal(response.status(),200);
     const hero = page.locator('.elementor-element.sintara-demo-hero');
-    await hero.waitFor({state:'visible'});
+    try {
+      await hero.waitFor({state:'visible',timeout:10000});
+    } catch (error) {
+      await writeFile('evidence/'+mode+'-'+viewport.width+'-failure.html', await page.content());
+      await page.screenshot({path:'evidence/'+mode+'-'+viewport.width+'-failure.png',fullPage:true});
+      console.error('Elementor elements:',await page.locator('[data-element_type]').evaluateAll(els=>els.map(e=>({type:e.getAttribute('data-element_type'),id:e.getAttribute('data-id'),class:e.className}))));
+      throw error;
+    }
     assert.equal(await hero.locator('.elementor-widget-heading h1').innerText(),'Northline Studio');
     assert.equal(await hero.locator('.elementor-widget-button a').innerText(),'Explore services');
     assert.ok(await page.locator('.elementor-element.sintara-demo-services').count());

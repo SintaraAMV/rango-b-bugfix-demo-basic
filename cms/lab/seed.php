@@ -14,7 +14,7 @@ function demo_widget($id, $type, $settings) {
 }
 $elements = [[
   'id'=>'a1b2c3d4', 'elType'=>'container', 'isInner'=>false,
-  'settings'=>['content_width'=>'full','flex_direction'=>'column','_css_classes'=>'sintara-demo-hero'],
+  'settings'=>['content_width'=>'full','flex_direction'=>'column','css_classes'=>'sintara-demo-hero'],
   'elements'=>[
     demo_widget('a1b2c3d5','heading',['title'=>'Northline Studio','header_size'=>'h1']),
     demo_widget('a1b2c3d6','text-editor',['editor'=>'<p>Web design and digital operations for growing businesses.</p>']),
@@ -22,7 +22,7 @@ $elements = [[
   ]
 ],[
   'id'=>'a1b2c3d8','elType'=>'container','isInner'=>false,
-  'settings'=>['content_width'=>'full','_element_id'=>'services','_css_classes'=>'sintara-demo-services'],
+  'settings'=>['content_width'=>'full','_element_id'=>'services','css_classes'=>'sintara-demo-services'],
   'elements'=>[demo_widget('a1b2c3d9','heading',['title'=>'Our services','header_size'=>'h2']),
     demo_widget('a1b2c3e0','text-editor',['editor'=>'<p>Website maintenance, layout corrections and deployment support.</p>'])]
 ]];
