@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sintara layout repair lab
  * Description: Synthetic demo only. Scoped responsive layout correction.
- * Version: 0.2.0
+ * Version: 0.3.0
  */
 if (!defined('ABSPATH')) { exit; }
 add_action('wp_head', function () {
@@ -24,6 +24,11 @@ add_action('wp_head', function () {
       --width:100%; --min-width:0px; width:100%; max-width:960px; min-width:0;
     }
     ';
+    echo '.sintara-demo-hero .elementor-widget-text-editor p {
+      display:block; box-sizing:border-box; width:100%; max-width:100%; min-width:0;
+      background:#dce8f1; border-left:4px solid #365b78; padding:16px;
+      white-space:normal; overflow-wrap:anywhere;
+    }';
     if ($fixed) {
         echo '@media(max-width:600px) {
           body .elementor-element.sintara-demo-hero {
@@ -31,13 +36,15 @@ add_action('wp_head', function () {
             flex-shrink:1; padding:24px 16px;
           }
           .sintara-demo-services { padding:24px 16px; }
+          body .sintara-demo-hero .elementor-widget-text-editor p {
+            width:100%; min-width:0; max-width:100%; white-space:normal;
+          }
         }';
     } else {
         // Intentional fixture: a fixed desktop width incorrectly applied on mobile.
         echo '@media(max-width:600px) {
-          body .elementor-element.sintara-demo-hero {
-            --width:960px; --min-width:960px; width:960px; min-width:960px;
-            max-width:none; flex-shrink:0; margin-inline:0;
+          body .sintara-demo-hero .elementor-widget-text-editor p {
+            width:960px; min-width:960px; max-width:none; white-space:nowrap;
           }
         }';
     }

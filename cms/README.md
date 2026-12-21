@@ -3,7 +3,7 @@
 Independent synthetic site in Docker: WordPress, MariaDB, Elementor Free from the official WordPress plugin directory, and WP-CLI. No live client site, paid hosting or Pro subscription.
 
 ## Case
-The same Elementor page initially has a mobile-only fixed desktop-width CSS rule, causing a mobile layout defect. A scoped must-use WordPress plugin switches to responsive CSS without modifying the Elementor plugin or deleting page content. Automated Chromium tests demonstrate the defect, repair, desktop regression check and CTA navigation.
+The same Elementor page initially applies a fixed desktop width and nowrap to a native text-editor paragraph on mobile, causing a layout defect. The test measures the actual paragraph box instead of Elementor's responsive container wrapper. Desktop uses the same fluid rule in both modes. A scoped must-use WordPress plugin switches to responsive CSS without modifying the Elementor plugin or deleting page content. Automated Chromium tests demonstrate the defect, repair, desktop regression check and CTA navigation.
 
 ## Reproduce
 Use a disposable Docker environment; this setup uses fixed local test credentials and a loopback-only HTTP port. Never deploy it unchanged on a public host.

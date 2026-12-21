@@ -26,18 +26,21 @@ try {
     assert.equal(await hero.locator('.elementor-widget-heading h1').innerText(),'Northline Studio');
     assert.equal(await hero.locator('.elementor-widget-button a').innerText(),'Explore services');
     assert.equal(await page.locator('.elementor-element.sintara-demo-services#services').count(),1);
-    const measure = await hero.evaluate(el => {
+    const content = hero.locator('.elementor-widget-text-editor p').first();
+    await content.waitFor({state:'visible'});
+    assert.match(await content.innerText(), /Web design and digital operations/);
+    const measure = await content.evaluate(el => {
       const r = el.getBoundingClientRect();
       const css = getComputedStyle(el);
-      return {width:r.width,left:r.left,right:r.right,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,cssWidth:css.width,minWidth:css.minWidth,maxWidth:css.maxWidth,flexShrink:css.flexShrink};
+      return {width:r.width,left:r.left,right:r.right,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,cssWidth:css.width,minWidth:css.minWidth,maxWidth:css.maxWidth,flexShrink:css.flexShrink,display:css.display,whiteSpace:css.whiteSpace,clientWidth:el.clientWidth,contentScrollWidth:el.scrollWidth};
     });
     const result = {mode,viewport:viewport.width,...measure};
     console.log(JSON.stringify(result));
     await writeFile('evidence/'+mode+'-'+viewport.width+'.json',JSON.stringify(result,null,2));
     if (viewport.width===390 && mode==='before') {
-      assert.ok(measure.width >= 950 && measure.right > measure.viewport + 100,'must reproduce real off-screen layout');
+      assert.ok(measure.right > measure.viewport + 100 && measure.width >= 950,'must reproduce real off-screen layout');
     } else {
-      assert.ok(measure.left >= -1 && measure.right <= measure.viewport+1,'hero fits viewport');
+      assert.ok(measure.left >= -1 && measure.right <= measure.viewport+1,'text content fits viewport');
       assert.ok(measure.scrollWidth <= measure.viewport+1,'no horizontal overflow');
       await hero.locator('.elementor-widget-button a').click();
       assert.equal(new URL(page.url()).hash,'#services');
