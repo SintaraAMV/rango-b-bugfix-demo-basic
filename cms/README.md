@@ -13,7 +13,7 @@ Use a disposable Docker environment; this setup uses fixed local test credential
 - docker compose -p sintara-cms-demo run --rm -T cli wp --allow-root option update sintara_demo_fixed 1
 - npm test -- after
 - docker compose -p sintara-cms-demo down -v (destroys only this demo's disposable volumes)
-For repeat runs start with fresh demo volumes. CI uploads screenshots, logs and version information. No results are claimed until the workflow completes.
+For repeat runs start with fresh demo volumes. CI triggers on pull requests and pushes to this demo branch. It uploads screenshots, test measurements, setup logs and container diagnostics. No results are claimed until the workflow completes.
 
 ## Scope
 Elementor page uses native container, heading, text and button elements populated via WordPress metadata. This demonstrates actual plugin rendering, WordPress CLI setup and responsive CSS repair, not manual editing through the visual builder, Elementor Pro, WooCommerce, paid theme integrations or production migration.
