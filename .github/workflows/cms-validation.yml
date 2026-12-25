@@ -1,0 +1,58 @@
+name: WordPress Elementor responsive repair
+on:
+  push:
+    branches: ['feature/wordpress-elementor']
+    paths:
+      - 'cms/**'
+      - '.github/workflows/cms-validation.yml'
+  pull_request:
+    paths:
+      - 'cms/**'
+      - '.github/workflows/cms-validation.yml'
+  workflow_dispatch:
+concurrency:
+  group: cms-validation-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  cms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: cms
+    env:
+      COMPOSE_PROJECT_NAME: sintara-cms-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install WordPress and Elementor
+        run: |
+          mkdir -p evidence
+          bash bootstrap.sh 2>&1 | tee evidence/bootstrap.log
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Reproduce mobile defect
+        run: npm test -- before 2>&1 | tee evidence/before.log
+      - name: Apply responsive correction
+        run: docker compose run --rm -T cli wp --allow-root option update sintara_demo_fixed 1
+      - name: Verify responsive layout and navigation
+        run: npm test -- after 2>&1 | tee evidence/after.log
+      - name: Save container diagnostics
+        if: always()
+        run: |
+          mkdir -p evidence
+          docker compose logs --no-color db wordpress > evidence/containers.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cms-before-after
+          path: cms/evidence/
+          if-no-files-found: ignore
+      - name: Cleanup
+        if: always()
+        run: docker compose down -v
