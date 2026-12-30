@@ -1,4 +1,10 @@
-# Bugfix Express Demo
+# Bugfix Express | Optional coupon regression
+
+Independent synthetic demonstration, not a client project. The omitted coupon caused an HTTP 500. The targeted fix supports orders with or without a coupon; the preserved AFTER record shows two successful tests and HTTP 201 in both cases. See [technical report](docs/TECHNICAL_REPORT.md), [before](docs/evidence/BEFORE.md), and [after](docs/evidence/AFTER.md). The public history retains the `demo-before` and `demo-after` tags.
+
+[Rango B evidence index](https://github.com/SintaraAMV/rango-b-hub) · [Sintara Studios technical services](https://sintara-studios.com/rango-b)
+
+## Original technical documentation
 
 > **Demostración técnica. No corresponde a un cliente real.**
 
