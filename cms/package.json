@@ -1,0 +1,11 @@
+{
+  "name": "sintara-cms-responsive-lab",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node tests/layout.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.51.1"
+  }
+}
